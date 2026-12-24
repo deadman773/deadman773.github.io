@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية — SwapSan | Politique de confidentialité</title>
+  <style>
+    :root {
+      --bg: #f4faf9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0d9488;
+      --primary-soft: #ccfbf1;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      background: linear-gradient(135deg, #0d9488, #0f4c81);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 26px; }
+    header p { margin: 0; opacity: 0.92; font-size: 14px; }
+    .lang-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 10px; font-size: 18px; color: var(--primary); }
+    ul { margin: 8px 0 0; padding-inline-start: 20px; }
+    li { margin-bottom: 6px; }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: #0f766e;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 24px;
+    }
+    a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">SwapSan • com.swapsan.app</div>
+      <h1 id="page-title">سياسة الخصوصية لتطبيق SwapSan</h1>
+      <p id="page-meta">آخر تحديث: 24 ديسمبر 2026 • المشغّل: deadman773</p>
+    </header>
+
+    <div class="lang-bar">
+      <button class="lang-btn active" data-lang="ar" onclick="setLang('ar')">العربية</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">Français</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+
+    <!-- ARABIC -->
+    <div id="content-ar">
+      <section>
+        <h2>1. نظرة عامة</h2>
+        <p>تطبيق <strong>SwapSan</strong> (المعرّف: <code>com.swapsan.app</code>) مخصّص لمساعدة مستخدمي قطاع الصحة في الجزائر على البحث عن فرص تبادل المناصب والتحويل المتبادل. نحن نحترم خصوصيتك ونجمع فقط البيانات الضرورية لتشغيل الخدمة.</p>
+      </section>
+      <section>
+        <h2>2. البيانات التي نجمعها</h2>
+        <ul>
+          <li><strong>بيانات الحساب (Firebase Authentication):</strong> البريد الإلكتروني وكلمة المرور (مشفّرة لدى Firebase) مع إلزامية تأكيد البريد الإلكتروني.</li>
+          <li><strong>الملف المهني وطلبات التحويل (Cloud Firestore):</strong> الرتبة/التخصص، الولاية، البلدية، نوع المؤسسة، واسم المؤسسة بالفرنسية (اختياري) بدون حفظ نظام العمل.</li>
+          <li><strong>الرسائل النصية:</strong> رسائل نصية فقط داخل غرف محادثة تُفتح بعد موافقة الطرفين، دون صور أو فيديو أو ملفات صوتية.</li>
+          <li><strong>التفضيلات المحلية:</strong> اللغة والثيم المختار تُحفظ محلياً على جهازك.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>3. كيف نستخدم البيانات ومشاركتها</h2>
+        <ul>
+          <li>نستخدم البيانات لإدارة الحساب، مطابقة طلبات التحويل، وتمكين التواصل النصي بعد الموافقة.</li>
+          <li>لا نبيع بياناتك ولا نؤجّرها لأي طرف ثالث، ولا نستخدم إعلانات سلوكية في هذا الإصدار.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>4. الأمان والاحتفاظ بالبيانات</h2>
+        <p>يتم نقل البيانات وتخزينها عبر بنية Google Firebase مع قواعد وصول تقيّد قراءة المحادثات وكتابتها على أطرافها فقط، وتُغلق المحادثات أو تُحذف عند انتهاء أو إلغاء التبادل وفق إعدادات الطلب.</p>
+      </section>
+      <section>
+        <h2>5. حذف الحساب والبيانات</h2>
+        <p>يمكنك حذف حسابك نهائياً من داخل التطبيق عبر <strong>الحساب ← الأمان وإدارة الحساب ← حذف الحساب نهائياً</strong> (بعد إعادة تأكيد كلمة المرور)، مما يزيل حساب المصادقة ويبدأ إزالة بياناتك المرتبطة به.</p>
+      </section>
+      <section>
+        <h2>6. التواصل</h2>
+        <p>للاستفسارات أو طلبات الخصوصية، يمكنك التواصل عبر الموقع الرسمي: <a href="https://deadman773.github.io">deadman773.github.io</a>.</p>
+      </section>
+    </div>
+
+    <!-- FRENCH -->
+    <div id="content-fr" class="hidden" dir="ltr">
+      <section>
+        <h2>1. Aperçu</h2>
+        <p><strong>SwapSan</strong> (identifiant : <code>com.swapsan.app</code>) aide les professionnels de santé en Algérie à publier et rechercher des demandes de permutation. Nous collectons uniquement les données nécessaires au fonctionnement du service.</p>
+      </section>
+      <section>
+        <h2>2. Données collectées</h2>
+        <ul>
+          <li><strong>Compte (Firebase Authentication) :</strong> adresse e-mail et mot de passe gérés par Firebase, avec vérification obligatoire de l’e-mail.</li>
+          <li><strong>Profil &amp; demandes (Cloud Firestore) :</strong> grade/spécialité, wilaya, commune, type d’établissement et nom d’établissement en français (optionnel).</li>
+          <li><strong>Messagerie texte :</strong> messages texte uniquement, activés après accord mutuel, sans images, vidéos ni fichiers audio.</li>
+          <li><strong>Préférences locales :</strong> la langue et le thème choisi sont enregistrés localement sur l’appareil.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>3. Utilisation et partage</h2>
+        <ul>
+          <li>Les données servent à authentifier l’utilisateur, afficher les demandes compatibles et permettre l’échange après validation.</li>
+          <li>Aucune vente ni location de données à des tiers.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>4. Sécurité et conservation</h2>
+        <p>Les échanges transitent via Google Firebase avec des règles d’accès restreintes aux participants de chaque conversation.</p>
+      </section>
+      <section>
+        <h2>5. Suppression du compte</h2>
+        <p>Vous pouvez supprimer définitivement votre compte depuis l’application : <strong>Compte &rarr; Sécurité &rarr; Supprimer le compte</strong> (après confirmation du mot de passe).</p>
+      </section>
+      <section>
+        <h2>6. Contact</h2>
+        <p>Pour toute demande relative à la confidentialité : <a href="https://deadman773.github.io">deadman773.github.io</a>.</p>
+      </section>
+    </div>
+
+    <!-- ENGLISH -->
+    <div id="content-en" class="hidden" dir="ltr">
+      <section>
+        <h2>1. Overview</h2>
+        <p><strong>SwapSan</strong> (package: <code>com.swapsan.app</code>) helps healthcare staff in Algeria discover and manage mutual transfer requests. We collect only what is required to deliver the service.</p>
+      </section>
+      <section>
+        <h2>2. Data We Collect</h2>
+        <ul>
+          <li><strong>Account (Firebase Authentication):</strong> email address and password managed by Firebase, with mandatory email verification.</li>
+          <li><strong>Profile &amp; Requests (Cloud Firestore):</strong> rank/specialty, wilaya, commune, institution type, and optional French institution name.</li>
+          <li><strong>Text Chat:</strong> text-only messages enabled after mutual approval, with no images, video, or audio attachments.</li>
+          <li><strong>Local Preferences:</strong> selected language and theme are stored locally on your device.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>3. How Data Is Used</h2>
+        <ul>
+          <li>Used solely for authentication, matching requests, and enabling approved conversations.</li>
+          <li>We do not sell or rent user data to third parties.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>4. Security &amp; Retention</h2>
+        <p>Data is transmitted and stored using Google Firebase with access rules restricted to authorized participants.</p>
+      </section>
+      <section>
+        <h2>5. Account Deletion</h2>
+        <p>You can permanently delete your account inside the app via <strong>Account &rarr; Security &rarr; Delete Account</strong> after re-entering your password.</p>
+      </section>
+      <section>
+        <h2>6. Contact</h2>
+        <p>Privacy inquiries: <a href="https://deadman773.github.io">deadman773.github.io</a>.</p>
+      </section>
+    </div>
+
+    <footer>
+      SwapSan • <a href="https://deadman773.github.io/swapsan-privacy.html">https://deadman773.github.io/swapsan-privacy.html</a>
+    </footer>
+  </div>
+
+  <script>
+    const meta = {
+      ar: { dir: 'rtl', title: 'سياسة الخصوصية لتطبيق SwapSan', sub: 'آخر تحديث: 24 ديسمبر 2026 • المشغّل: deadman773' },
+      fr: { dir: 'ltr', title: 'Politique de confidentialité — SwapSan', sub: 'Dernière mise à jour : 24 décembre 2026 • Éditeur : deadman773' },
+      en: { dir: 'ltr', title: 'SwapSan Privacy Policy', sub: 'Last updated: December 24, 2026 • Publisher: deadman773' }
+    };
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = meta[lang].dir;
+      document.getElementById('page-title').textContent = meta[lang].title;
+      document.getElementById('page-meta').textContent = meta[lang].sub;
+      ['ar', 'fr', 'en'].forEach(l => {
+        document.getElementById('content-' + l).classList.toggle('hidden', l !== lang);
+        document.querySelector(`.lang-btn[data-lang="${l}"]`).classList.toggle('active', l === lang);
+      });
+    }
+  </script>
+</body>
+</html>
