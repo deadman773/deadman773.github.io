@@ -1,0 +1,73 @@
+name: Unpack LinkRs Online Data
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'LinkRs_Online_Data*.zip'
+      - 'uploads/LinkRs_Online_Data*.zip'
+      - 'linkrs/LinkRs_Online_Data*.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site repo
+        uses: actions/checkout@v4
+
+      - name: Safely unpack into linkrs/ only and remove ZIP
+        run: |
+          python3 - <<'PY'
+          import glob, os, shutil, tempfile, zipfile
+
+          zips = sorted(
+              glob.glob("LinkRs_Online_Data*.zip")
+              + glob.glob("uploads/LinkRs_Online_Data*.zip")
+              + glob.glob("linkrs/LinkRs_Online_Data*.zip")
+          )
+          if not zips:
+              print("No LinkRs_Online_Data*.zip found.")
+              raise SystemExit(0)
+
+          zip_path = zips[-1]
+          print("Unpacking:", zip_path)
+
+          tmp = tempfile.mkdtemp(prefix="linkrs_unpack_")
+          with zipfile.ZipFile(zip_path, "r") as zf:
+              for member in zf.infolist():
+                  norm = os.path.normpath(member.filename)
+                  if norm.startswith("..") or os.path.isabs(norm):
+                      raise ValueError(f"Unsafe path in ZIP: {member.filename}")
+              zf.extractall(tmp)
+
+          # Support ZIPs containing top-level linkrs/ OR direct contents
+          src_root = os.path.join(tmp, "linkrs") if os.path.isdir(os.path.join(tmp, "linkrs")) else tmp
+
+          # Replace ONLY ./linkrs/ — never touch root files like index.html or app-ads.txt
+          target_dir = "linkrs"
+          if os.path.isdir(target_dir):
+              shutil.rmtree(target_dir)
+          shutil.copytree(src_root, target_dir)
+
+          for z in zips:
+              if os.path.isfile(z):
+                  os.remove(z)
+          shutil.rmtree(tmp, ignore_errors=True)
+          print("Successfully updated ./linkrs/ without touching root files.")
+          PY
+
+      - name: Commit extracted linkrs/ folder
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-unpack LinkRs online data into linkrs/"
+            git push
+          else
+            echo "No changes to commit."
+          fi
